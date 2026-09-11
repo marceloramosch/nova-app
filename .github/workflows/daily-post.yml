@@ -1,0 +1,36 @@
+name: Daily Top 5 reel
+
+on:
+  schedule:
+    # 13:00 UTC ≈ 08:00 America/Bogota / 07:00 America/Mexico_City
+    - cron: "0 13 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm start
+        env:
+          CLIP_PROVIDER_BASE_URL: ${{ secrets.CLIP_PROVIDER_BASE_URL }}
+          CLIP_PROVIDER_API_KEY: ${{ secrets.CLIP_PROVIDER_API_KEY }}
+          STORAGE_UPLOAD_URL: ${{ secrets.STORAGE_UPLOAD_URL }}
+          STORAGE_API_KEY: ${{ secrets.STORAGE_API_KEY }}
+          STORAGE_PUBLIC_BASE_URL: ${{ secrets.STORAGE_PUBLIC_BASE_URL }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+          GRAPH_API_VERSION: v21.0
+          CLIP_TOPIC: futbol
+          TOP_N: 5

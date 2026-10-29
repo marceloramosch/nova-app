@@ -5,6 +5,7 @@ import axios from "axios";
 import ffmpegStatic from "ffmpeg-static";
 import ffmpeg from "fluent-ffmpeg";
 import type { SourceClip } from "../providers/types.js";
+import { env } from "../config/env.js";
 
 const ffmpegPath = ffmpegStatic as unknown as string | null;
 if (ffmpegPath) {
@@ -14,11 +15,38 @@ if (ffmpegPath) {
 const WORKDIR = path.resolve("tmp", "reel-build");
 const TARGET_WIDTH = 1080;
 const TARGET_HEIGHT = 1920;
+const MAX_TITLE_LENGTH = 120;
+
+/** Only https clip URLs on the provider's host (or ALLOWED_CLIP_HOSTS) may be downloaded. */
+function assertAllowedClipUrl(rawUrl: string): void {
+  let url: URL;
+  try {
+    url = new URL(rawUrl);
+  } catch {
+    throw new Error("Clip videoUrl is not a valid URL");
+  }
+  if (url.protocol !== "https:") {
+    throw new Error(`Refusing to download non-https clip URL (${url.protocol})`);
+  }
+  const allowed = new Set([
+    new URL(env.clipProviderBaseUrl).hostname.toLowerCase(),
+    ...env.allowedClipHosts,
+  ]);
+  if (!allowed.has(url.hostname.toLowerCase())) {
+    throw new Error(`Clip host not allowed: ${url.hostname} (set ALLOWED_CLIP_HOSTS to permit it)`);
+  }
+}
 
 /** Downloads a clip to disk so ffmpeg can operate on a local file. */
 async function downloadClip(clip: SourceClip, destPath: string): Promise<void> {
+  assertAllowedClipUrl(clip.videoUrl);
   const response = await axios.get<NodeJS.ReadableStream>(clip.videoUrl, {
     responseType: "stream",
+    maxRedirects: 3,
+    // Re-check every redirect hop so an allowed host can't bounce us to an internal one.
+    beforeRedirect: (options) => {
+      assertAllowedClipUrl(`${options.protocol}//${options.hostname}${options.path ?? ""}`);
+    },
   });
   await new Promise<void>((resolve, reject) => {
     const writer = createWriteStream(destPath);
@@ -29,20 +57,25 @@ async function downloadClip(clip: SourceClip, destPath: string): Promise<void> {
 }
 
 /** Scales/pads a clip to vertical 9:16 and burns in its rank/title caption. */
-function renderSegment(
+async function renderSegment(
   inputPath: string,
   outputPath: string,
   rank: number,
   title: string,
 ): Promise<void> {
-  const caption = `#${rank}  ${title}`.replace(/'/g, "\\'").replace(/:/g, "\\:");
+  // The caption goes through a text file (textfile=) so no title content is
+  // ever parsed as ffmpeg filter syntax.
+  const caption = `#${rank}  ${title.slice(0, MAX_TITLE_LENGTH)}`.replace(/[\r\n]+/g, " ");
+  const captionFile = path.join(WORKDIR, `caption-${rank}.txt`);
+  await writeFile(captionFile, caption);
+  const captionFilterPath = captionFile.replace(/\\/g, "/").replace(/:/g, "\\:");
 
   return new Promise((resolve, reject) => {
     ffmpeg(inputPath)
       .videoFilters([
         `scale=${TARGET_WIDTH}:${TARGET_HEIGHT}:force_original_aspect_ratio=decrease`,
         `pad=${TARGET_WIDTH}:${TARGET_HEIGHT}:(ow-iw)/2:(oh-ih)/2:color=black`,
-        `drawtext=text='${caption}':fontcolor=white:fontsize=64:box=1:boxcolor=black@0.5:boxborderw=20:x=(w-text_w)/2:y=h-260`,
+        `drawtext=textfile='${captionFilterPath}':fontcolor=white:fontsize=64:box=1:boxcolor=black@0.5:boxborderw=20:x=(w-text_w)/2:y=h-260`,
       ])
       .outputOptions(["-c:v libx264", "-preset veryfast", "-crf 20", "-c:a aac"])
       .on("error", reject)

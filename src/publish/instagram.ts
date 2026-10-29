@@ -29,26 +29,21 @@ export async function publishReel({
 }: PublishParams): Promise<string> {
   const graphBase = `https://graph.facebook.com/${apiVersion}`;
 
+  const authHeaders = { Authorization: `Bearer ${accessToken}` };
+
   const containerResponse = await axios.post(
     `${graphBase}/${businessAccountId}/media`,
-    null,
-    {
-      params: {
-        media_type: "REELS",
-        video_url: videoUrl,
-        caption,
-        access_token: accessToken,
-      },
-    },
+    new URLSearchParams({ media_type: "REELS", video_url: videoUrl, caption }),
+    { headers: authHeaders },
   );
   const containerId: string = containerResponse.data.id;
 
-  await waitUntilReady(graphBase, containerId, accessToken);
+  await waitUntilReady(graphBase, containerId, authHeaders);
 
   const publishResponse = await axios.post(
     `${graphBase}/${businessAccountId}/media_publish`,
-    null,
-    { params: { creation_id: containerId, access_token: accessToken } },
+    new URLSearchParams({ creation_id: containerId }),
+    { headers: authHeaders },
   );
 
   return publishResponse.data.id;
@@ -57,11 +52,12 @@ export async function publishReel({
 async function waitUntilReady(
   graphBase: string,
   containerId: string,
-  accessToken: string,
+  authHeaders: Record<string, string>,
 ): Promise<void> {
   for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
     const statusResponse = await axios.get(`${graphBase}/${containerId}`, {
-      params: { fields: "status_code", access_token: accessToken },
+      params: { fields: "status_code" },
+      headers: authHeaders,
     });
     const status = statusResponse.data.status_code;
 

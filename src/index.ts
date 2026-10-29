@@ -45,6 +45,9 @@ async function main(): Promise<void> {
 }
 
 main().catch((error) => {
-  console.error("Daily reel pipeline failed:", error);
+  // Log only a safe summary: axios errors embed request config (tokens, headers).
+  const status = (error as { response?: { status?: number } })?.response?.status;
+  const message = error instanceof Error ? error.message : String(error);
+  console.error("Daily reel pipeline failed:", message, status ? `(HTTP ${status})` : "");
   process.exitCode = 1;
 });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piquín Boys</title>
-<meta name="claude:search" content="Sitio web de Piquín Boys, una marca de salsas con chile piquín y limón. Muestra la línea de salsas (la OG de mayonesa con niveles de picor, honey mustard mango, Valentina, soya estilo chino y un guacamole distinto), un medidor de picor y espacio para productos en desarrollo. Estilo de etiqueta de tiendita mexicana en rojo chile, verde limón y amarillo mango.">
+<meta name="claude:search" content="Sitio web animado de Piquín Boys, una marca de salsas con chile piquín y limón. Explica qué es el piquín y cuánto pica frente a otros chiles, muestra la línea de salsas (la OG de mayonesa con niveles de picor, honey mustard mango, Valentina, soya estilo chino y un guacamole distinto), con qué va cada una, un medidor de picor, su historia, preguntas y espacio para productos en desarrollo. Estilo de etiqueta de tiendita mexicana en rojo chile, verde limón y amarillo mango.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -107,9 +107,72 @@ button.send{font:700 16px Rubik,sans-serif;min-height:48px;border:0;border-radiu
 footer{background:var(--redd);color:#fff}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 footer p{opacity:.85;font-size:15px}
-@media(max-width:860px){.hero .top,.meter,.duo{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav ul{gap:0 14px;font-size:15px}.logo span{display:none}.row{grid-template-columns:minmax(0,1fr)}.row span{font-size:15px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+/* ticker */
+.ticker{background:#1d0f0a;color:#fff;overflow:hidden;padding:12px 0}
+.tk{display:flex;width:max-content;animation:tick 32s linear infinite}
+.tk span{font:400 20px/1 "Bowlby One",Impact,sans-serif;white-space:nowrap;padding-right:28px}
+.tk em{font-style:normal;color:var(--mango)}
+/* por qué piquín */
+.why{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.why .lead{margin-top:14px;font-size:18px}
+.scov{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.sc{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+.sc b{font-weight:700}
+.sc .tr{position:relative;height:30px;border-radius:999px;background:var(--line)}
+.sc .tr i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--soft);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.sc.me b{color:var(--red)}
+.sc.me .tr i{background:var(--red)}
+.sc small{display:block;font-size:13px;color:var(--soft);white-space:nowrap}
+.axis{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;font-size:13px;color:var(--soft)}
+.axis div{display:flex;justify-content:space-between}
+.facts{display:flex;flex-direction:column;gap:14px}
+.fact{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px 20px}
+.fact svg{width:56px;height:56px}
+.fact p{color:var(--soft);font-size:15px;margin-top:4px}
+/* usos */
+.uses-h{margin:56px 0 18px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:18px;overflow:hidden}
+th,td{padding:12px 14px;text-align:center;border-bottom:2px solid var(--line)}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+thead th{font-size:14px;background:var(--redd);color:#fff}
+td svg{width:24px;height:24px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+/* historia */
+.steps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--mango);color:#1d0f0a;font:400 20px/1 "Bowlby One",Impact,sans-serif}
+.steps b{display:block}
+.steps span{color:var(--soft);font-size:15px}
+/* preguntas */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.faq div{border-top:3px solid var(--red);padding-top:14px}
+.faq h3{font:700 18px/1.3 Rubik,sans-serif}
+.faq p{color:var(--soft);margin-top:6px}
+/* animación */
+.hero h1 span{display:inline-block;animation:up .7s cubic-bezier(.2,.9,.3,1.2) both}
+.hero h1 span:nth-child(2){animation-delay:.12s}
+.hero h1 span:nth-child(3){animation-delay:.24s}
+.hero .top>div{animation:fade .8s .45s both}
+.drop{animation:drop .9s cubic-bezier(.3,1.45,.5,1) both;animation-delay:var(--d)}
+.bit{animation:fade .5s both;animation-delay:var(--d)}
+.pk{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s;cursor:pointer}
+.pk:hover{transform:translateY(-10px) rotate(-4deg)}
+.card:hover .art svg{animation:wig .6s}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 0 -2px var(--line)}
+.heat .chiles svg{animation:pop .35s both;animation-delay:calc(var(--i)*70ms)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes up{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes drop{0%{transform:translateY(-420px);opacity:0}30%{opacity:1}100%{transform:none}}
+@keyframes wig{25%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+@media(max-width:860px){.hero .top,.meter,.duo,.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav ul{gap:0 14px;font-size:15px}.logo span{display:none}.row{grid-template-columns:minmax(0,1fr)}.row span{font-size:15px}.faq{grid-template-columns:minmax(0,1fr)}.sc,.axis{grid-template-columns:minmax(0,1fr);gap:6px}.sc b{display:flex;justify-content:space-between;align-items:baseline}.axis>span{display:none}nav ul{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav ul a{white-space:nowrap}nav li{flex:none}nav ul{gap:0 18px}nav .wrap{padding-block:6px 0}table{font-size:13px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:2px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:left}.stack td:first-child{font-size:16px}.stack td:not(:first-child)::before{content:attr(data-l)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -119,6 +182,7 @@ footer p{opacity:.85;font-size:15px}
     <a class="logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ffb000"/><path d="M8 19c4 3 11 3 15-4-3 1-6 0-8-2-2 2-5 4-7 6z" fill="#d4241b"/><path d="M21 13c1-2 2-3 4-3" stroke="#6db33f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><b>PIQUÍN BOYS</b><span>chile piquín + limón</span></a>
     <ul>
       <li><a href="#salsas">Salsas</a></li>
+      <li><a href="#piquin">El piquín</a></li>
       <li><a href="#picor">Picor</a></li>
       <li><a href="#laboratorio">Laboratorio</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
@@ -130,7 +194,7 @@ footer p{opacity:.85;font-size:15px}
 <header class="band hero" id="inicio">
   <div class="wrap">
     <div class="top">
-      <h1>Piquín y limón en todo.</h1>
+      <h1><span>Piquín</span> <span>y limón</span> <span>en todo.</span></h1>
       <div>
         <p>Salsas hechas alrededor de un chile chiquito que pica en serio. Empezamos con la OG de mayonesa y de ahí no paramos.</p>
         <div class="btns"><a class="btn solid" href="#salsas">Ver las salsas</a><a class="btn" href="#picor">¿Qué tanto pica?</a></div>
@@ -140,6 +204,7 @@ footer p{opacity:.85;font-size:15px}
   </div>
 </header>
 <div class="stripes" aria-hidden="true"></div>
+<div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
 
 <section class="band" id="salsas">
   <div class="wrap">
@@ -148,6 +213,25 @@ footer p{opacity:.85;font-size:15px}
       <p>Todas llevan chile piquín y limón. Lo demás cambia.</p>
     </div>
     <div class="grid" id="cards"></div>
+    <h3 class="uses-h">¿Con qué va cada una?</h3>
+    <div class="scroll"><table class="stack" id="uses"></table></div>
+  </div>
+</section>
+
+<section class="band" id="piquin" style="background:var(--panel)">
+  <div class="wrap why">
+    <div>
+      <h2>¿Por qué piquín?</h2>
+      <p class="lead">El piquín es un chile silvestre mexicano del tamaño de un grano de arroz grande. Pica rápido y fuerte, y el picor se va pronto, así que deja probar todo lo demás. Pica más que el serrano y bastante menos que el habanero.</p>
+      <div class="scov" id="scov"></div>
+      <div class="axis" aria-hidden="true"><span></span><div><span>1,000</span><span>10,000</span><span>100,000</span></div></div>
+      <p class="note" style="margin-top:10px">Rangos aproximados en unidades Scoville (SHU), escala logarítmica. Cambian según la planta y la cosecha.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#fde3df"/><path d="M12 36c9 8 26 5 31-14-6 3-11 2-15-2-4 6-10 11-16 16z" fill="#d4241b"/><path d="M38 19c0-4 2-7 6-8" stroke="#6db33f" stroke-width="4" fill="none" stroke-linecap="round"/></svg><div><h3>El chile</h3><p>Chiquito, rojo y con un picor que llega de golpe. Crece silvestre en buena parte de México.</p></div></div>
+      <div class="fact"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#e5f4d6"/><path d="M8 34a20 20 0 0 1 40 0z" fill="#6db33f"/><path d="M13 34a15 15 0 0 1 30 0z" fill="#c9ec8a"/><path d="M28 34V20M28 34l-9-10M28 34l9-10" stroke="#6db33f" stroke-width="2"/></svg><div><h3>El limón</h3><p>La acidez despierta todo y le da al piquín ese final fresco que pide otra mordida.</p></div></div>
+      <div class="fact"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#fff0c8"/><rect x="17" y="18" width="22" height="28" rx="6" fill="#ffb000"/><rect x="21" y="10" width="14" height="10" rx="3" fill="#d4241b"/><rect x="17" y="28" width="22" height="10" fill="#fff4d6"/></svg><div><h3>La base</h3><p>Mayonesa, mostaza con miel y mango, Valentina, soya o aguacate. Cada base lleva el piquín y el limón a otro lado.</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -175,8 +259,12 @@ footer p{opacity:.85;font-size:15px}
   <div class="wrap duo">
     <div class="box">
       <h2>Los Piquín Boys</h2>
-      <p>Todo empezó con una mayonesa, un puño de chile piquín y limón exprimido al momento. A la banda le gustó tanto que empezamos a ponerle piquín y limón a todo lo demás: mostaza con miel y mango, Valentina, soya, guacamole.</p>
-      <p>Seguimos armando la marca, el logo y lo que viene. Síguenos para enterarte primero.</p>
+      <p>Somos una banda a la que le gusta ponerle chile a todo. Así fue como pasó:</p>
+      <ol class="steps">
+        <li><div><b>Primero fue la OG</b><span>Una mayonesa, un puño de chile piquín y limón exprimido. La empezamos a hacer en niveles para que todos le entraran.</span></div></li>
+        <li><div><b>Luego le pusimos piquín a todo</b><span>Mostaza con miel y mango, Valentina, soya estilo chino y un guacamole que no se parece a ningún otro.</span></div></li>
+        <li><div><b>Y lo que sigue</b><span>Más salsas en el laboratorio, logo nuevo y la marca tomando forma. Deja tu correo para enterarte primero.</span></div></li>
+      </ol>
     </div>
     <div class="box" id="contacto">
       <h2>Pide o pregunta</h2>
@@ -194,6 +282,18 @@ footer p{opacity:.85;font-size:15px}
   </div>
 </section>
 
+<section class="band" id="preguntas" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="head"><h2>Preguntas</h2></div>
+    <div class="faq">
+      <div><h3>¿Qué tanto pica la OG?</h3><p>Tú escoges: viene en Suave, Medio, Picante y Extra piquín. Si es tu primera vez, empieza por Medio.</p></div>
+      <div><h3>¿Todas llevan piquín y limón?</h3><p>Sí, es la regla de la casa. Lo que cambia es la base y qué tan fuerte pega.</p></div>
+      <div><h3>¿Dónde las compro?</h3><p>Todavía no tenemos punto de venta abierto. Deja tu correo en el formulario y te avisamos cuando salgan.</p></div>
+      <div><h3>¿Venden a restaurantes o por mayoreo?</h3><p>Escríbenos en el formulario con lo que necesitas y lo platicamos.</p></div>
+    </div>
+  </div>
+</section>
+
 <footer class="band">
   <div class="wrap">
     <div><h3>PIQUÍN BOYS</h3><p>Salsas con chile piquín y limón.</p></div>
@@ -207,31 +307,34 @@ footer p{opacity:.85;font-size:15px}
   const SALSAS = [
     {id:'og', name:'La OG', sub:'Mayonesa piquín limón', tag:'La original', color:'#fff4d6', cap:'#d4241b', label:'#d4241b', kind:'bottle',
      desc:'Cremosa, ácida y con el piquín bien presente. La que empezó todo.',
-     pairs:'Elotes, papas, tortas, sushi, alitas.',
+     pairs:'Elotes, papas, tortas, sushi, alitas.', uses:['botana','antojo','rapida','arroz'],
      levels:[{n:'Suave',h:1},{n:'Medio',h:2},{n:'Picante',h:3},{n:'Extra piquín',h:5}], heat:2},
     {id:'mango', name:'Honey Mustard Mango', sub:'Mostaza, miel, mango, piquín y limón', tag:'Dulce y picosa', color:'#ffc93c', cap:'#6db33f', label:'#e07a00', kind:'bottle',
      desc:'Lo dulce de la miel y el mango con el golpe de la mostaza y el piquín.',
-     pairs:'Tenders, ensaladas, sándwiches, pretzels.', heat:2},
+     pairs:'Tenders, ensaladas, sándwiches, pretzels.', uses:['botana','rapida'], heat:2},
     {id:'valentina', name:'Valentina Piquín Limón', sub:'La de siempre, con piquín y limón', tag:'Para botanear', color:'#c8361b', cap:'#ffb000', label:'#1d0f0a', kind:'tall',
      desc:'La salsa de botana que ya conoces, más brava y con su limón.',
-     pairs:'Papitas, pepinos, jícama, cueritos, cacahuates.', heat:4},
+     pairs:'Papitas, pepinos, jícama, cueritos, cacahuates.', uses:['botana','antojo'], heat:4},
     {id:'soya', name:'Soya Piquín Limón', sub:'Estilo chino', tag:'Chinese style', color:'#3a1e12', cap:'#d4241b', label:'#ffb000', kind:'tall',
      desc:'Soya salada y profunda con piquín y limón. Para todo lo que lleva arroz.',
-     pairs:'Arroz frito, dumplings, ramen, carne asada.', heat:2},
+     pairs:'Arroz frito, dumplings, ramen, carne asada.', uses:['arroz','asado'], heat:2},
     {id:'guaca', name:'Guaca Piquín', sub:'Guacamole, pero diferente', tag:'No es el que conoces', color:'#7fb53a', cap:'#1d0f0a', label:'#fff4d6', kind:'jar',
      desc:'No es el guacamole de siempre. Pruébalo y nos cuentas.',
-     pairs:'Totopos, tacos, hamburguesas, huevos.', heat:3}
+     pairs:'Totopos, tacos, hamburguesas, huevos.', uses:['antojo','rapida','asado','desayuno'], heat:3}
   ];
   const LAB = [
     {q:'¿?', t:'Salsa número 6', d:'En pruebas. Todavía no tiene nombre.'},
     {q:'¿?', t:'Salsa número 7', d:'Ideas sobre la mesa; el piquín y el limón ya están confirmados.'},
     {q:'+', t:'¿Tú qué le pondrías?', d:'Mándanos tu idea en el formulario de contacto.'}
   ];
+  const USES = [{id:'botana',n:'Botana'},{id:'antojo',n:'Antojitos'},{id:'rapida',n:'Comida rápida'},{id:'arroz',n:'Arroz y sushi'},{id:'asado',n:'Carne asada'},{id:'desayuno',n:'Desayuno'}];
+  /* Rangos Scoville aproximados (SHU) */
+  const SCOV = [{n:'Jalapeño',a:2500,b:8000},{n:'Serrano',a:10000,b:23000},{n:'Piquín',a:30000,b:60000,me:1},{n:'Habanero',a:100000,b:350000}];
   const HEAT_NAMES = ['','Apenas','Tranqui','Pica rico','Bravo','Piquín puro'];
   const ogLevel = {i:1};
 
   const chile = (on) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c5 4 14 2 16-8-3 2-6 1-8-1-2 3-5 6-8 9z" fill="${on?'#d4241b':'var(--line)'}"/><path d="M17 8c0-2 1-4 3-4" stroke="${on?'#6db33f':'var(--line)'}" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
-  const chiles = (h) => [1,2,3,4,5].map(i => chile(i<=h)).join('');
+  const chiles = (h) => [1,2,3,4,5].map(i => chile(i<=h).replace('<svg ',`<svg style="--i:${i}" `)).join('');
 
   /* Envases dibujados: botella, botella alta y frasco. x = centro, y = base */
   const pack = (s, x, y, k) => {
@@ -257,6 +360,7 @@ footer p{opacity:.85;font-size:15px}
   };
 
   const shelf = document.getElementById('shelf');
+  let firstDraw = true;
   const drawShelf = () => {
     const W = shelf.clientWidth, H = shelf.clientHeight, base = H-46;
     const n = SALSAS.length, gap = W/(n+1);
@@ -265,16 +369,19 @@ footer p{opacity:.85;font-size:15px}
     let bits = '';
     for (let i=0;i<Math.round(W/38);i++){
       const x = rnd()*W, y = base+10+rnd()*24, r = rnd()*360;
+      const d = `style="--d:${(1.1+rnd()*.6).toFixed(2)}s"`;
       bits += rnd()>.45
-        ? `<g transform="translate(${x} ${y}) rotate(${r}) scale(.9)"><path d="M-9 3c5 4 14 2 16-7-3 2-6 1-8-1-2 3-5 6-8 8z" fill="#ff5a3c"/></g>`
-        : `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-11 0a11 11 0 0 1 22 0z" fill="#6db33f"/><path d="M-8 0a8 8 0 0 1 16 0z" fill="#c9ec8a"/></g>`;
+        ? `<g class="bit" ${d}><g transform="translate(${x} ${y}) rotate(${r}) scale(.9)"><path d="M-9 3c5 4 14 2 16-7-3 2-6 1-8-1-2 3-5 6-8 8z" fill="#ff5a3c"/></g></g>`
+        : `<g class="bit" ${d}><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-11 0a11 11 0 0 1 22 0z" fill="#6db33f"/><path d="M-8 0a8 8 0 0 1 16 0z" fill="#c9ec8a"/></g></g>`;
     }
     shelf.innerHTML = `
       <rect x="0" y="${base}" width="${W}" height="46" fill="#9e150f"/>
       <rect x="0" y="${base}" width="${W}" height="8" fill="#ffb000"/>
-      ${SALSAS.map((s,i)=>pack(s, gap*(i+1), base+2, k)).join('')}
-      ${bits}`;
+      ${SALSAS.map((s,i)=>`<g class="${firstDraw?'drop':''}" style="--d:${(i*.13).toFixed(2)}s"><g class="pk" data-go="salsa-${s.id}">${pack(s, gap*(i+1), base+2, k)}</g></g>`).join('')}
+      ${firstDraw?bits:bits.replaceAll('class="bit"','')}`;
+    if (W>0) firstDraw = false;
   };
+  shelf.addEventListener('click', e => { const g = e.target.closest('.pk'); if (g) document.getElementById(g.dataset.go).scrollIntoView({behavior:'smooth'}); });
   const shelfRO = new ResizeObserver(drawShelf); shelfRO.observe(shelf);
 
   const art = (s) => {
@@ -304,7 +411,7 @@ footer p{opacity:.85;font-size:15px}
     SALSAS.forEach(s => s.levels ? s.levels.forEach(l => list.push({n:`OG ${l.n}`, h:l.h, c:'#d4241b'})) : list.push({n:s.name.replace(' Piquín Limón',''), h:s.heat, c:s.id==='soya'?'#3a1e12':s.id==='guaca'?'#4f8a24':s.id==='mango'?'#e07a00':'#c8361b'}));
     list.sort((a,b)=>a.h-b.h);
     document.getElementById('rows').innerHTML = list.map(r => `
-      <div class="row"><span>${r.n}</span><div class="bar"><i style="width:${r.h*20}%;background:${r.c}">${r.h} / 5</i></div></div>`).join('');
+      <div class="row"><span>${r.n}</span><div class="bar"><i data-w="${r.h*20}" style="width:0;background:${r.c}">${r.h} / 5</i></div></div>`).join('');
   };
   document.getElementById('slots').innerHTML = LAB.map(l => `
     <div class="slot"><span class="q" aria-hidden="true">${l.q}</span><h3>${l.t}</h3><p>${l.d}</p></div>`).join('');
@@ -328,8 +435,34 @@ footer p{opacity:.85;font-size:15px}
     msg.textContent = `Gracias, ${f.name.value.trim()}. Este formulario todavía no envía nada: falta conectarlo.`;
   });
 
+  const words = ['PIQUÍN','<em>LIMÓN</em>','LA OG','<em>MANGO</em>','VALENTINA','<em>SOYA</em>','GUACA','<em>¿Y LO QUE SIGUE?</em>'];
+  const run = words.map(w=>`<span>${w} ✶</span>`).join('');
+  document.getElementById('tk').innerHTML = run + run;
+
+  const lg = (v) => (Math.log10(v)-3)/(Math.log10(400000)-3)*100;
+  const fmt = (v) => v.toLocaleString('es-MX');
+  document.getElementById('scov').innerHTML = SCOV.map(c => `
+    <div class="sc${c.me?' me':''}"><b>${c.n}<small>${fmt(c.a)}–${fmt(c.b)}</small></b><div class="tr"><i data-w="${(lg(c.b)-lg(c.a)).toFixed(1)}" style="left:${lg(c.a).toFixed(1)}%;width:0"></i></div></div>`).join('');
+
+  document.getElementById('uses').innerHTML = `<thead><tr><th>Salsa</th>${USES.map(u=>`<th>${u.n}</th>`).join('')}</tr></thead><tbody>` +
+    SALSAS.map(s => `<tr><td>${s.name}</td>${USES.map(u => s.uses.includes(u.id) ? `<td data-l="${u.n}">${chile(true)}<span class="sr" style="position:absolute;clip:rect(0 0 0 0)">sí</span></td>` : '<td></td>').join('')}</tr>`).join('') + '</tbody>';
+
   document.getElementById('yr').textContent = new Date().getFullYear();
   renderCards(); renderRows();
+
+  /* Animaciones al hacer scroll: aparecen bloques y se llenan las barras */
+  const fill = (el) => el.querySelectorAll('i[data-w]').forEach(i => i.style.width = i.dataset.w + '%');
+  const targets = document.querySelectorAll('.head, .card, .slot, .box, .fact, .sc, .faq div, .uses-h, table, .why > div:first-child > h2, .meter > div');
+  if ('IntersectionObserver' in window) {
+    targets.forEach((t,i) => { t.classList.add('rv'); t.style.transitionDelay = (i%3*90)+'ms'; });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); fill(e.target); io.unobserve(e.target);
+    }), {threshold:.15});
+    targets.forEach(t => io.observe(t));
+    const barIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ fill(e.target); barIO.unobserve(e.target); } }), {threshold:.3});
+    ['rows','scov'].forEach(id => barIO.observe(document.getElementById(id)));
+  } else { targets.forEach(fill); fill(document.body); }
 }
 </script>
 </body>
